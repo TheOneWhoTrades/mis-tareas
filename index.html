@@ -85,6 +85,168 @@
   .acciones { margin-top: 30px; display: flex; gap: 10px; flex-wrap: wrap; }
   .acciones button { background: none; border: 1px solid #aaa; border-radius: 4px; padding: 5px 10px; color: #555; }
 
+  [hidden] { display: none !important; }
+
+  /* Selector Tablero | Calendario y modos del calendario (mismo estilo que las pestañas) */
+  .vistas { display: flex; gap: 6px; margin-bottom: 16px; }
+  .vistas .pestana, .cal-modos .pestana { border-radius: 6px; }
+
+  /* Aviso de tareas repetitivas vencidas, arriba del tablero */
+  .aviso { margin-top: 10px; font-size: 13px; color: #d33; }
+  .aviso button { border: none; background: none; padding: 0; color: #d33; font-size: 13px; text-decoration: underline; }
+
+  /* Fecha y botón de editar en los post-its */
+  .boton-fecha { padding: 8px 10px; border: none; border-radius: 4px; background: #e0d58a; font-size: 15px; }
+  .tablero li .editar { position: absolute; top: 4px; right: 24px; border: none; background: none; color: #888; font-size: 13px; }
+  .tablero li .editar:hover { color: #222; }
+  .tablero li span { padding-right: 34px; }
+  .etiqueta-fecha { font-size: 12px; color: #555; }
+  .etiqueta-fecha.vencida { color: #d33; font-weight: bold; }
+  .tablero li.resaltada { outline: 3px solid #333; }
+
+  /* Calendario. El margen de abajo es para que los widgets fijos no tapen tareas. */
+  #vistaCalendario { padding-bottom: 80px; }
+  .cal-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .cal-barra strong { flex: 1; min-width: 130px; font-size: 15px; }
+  .cal-nav { padding: 6px 10px; border: 1px solid #ccc; border-radius: 4px; background: white; font-size: 13px; }
+  .cal-modos { display: flex; gap: 4px; }
+  .cal-modos .pestana { padding: 6px 10px; font-size: 13px; }
+  .cal-filtros { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-size: 13px; color: #555; }
+  .cal-filtros select { font-size: 13px; }
+  .no-habil { background-color: rgba(0, 0, 0, 0.04); }
+  .feriado-nombre { font-size: 11px; color: #777; line-height: 1.2; }
+  .cal-num { display: inline-block; min-width: 22px; height: 22px; line-height: 22px; border-radius: 11px; text-align: center; }
+  .cal-num.hoy { background: #333; color: white; }
+
+  /* Día y Semana: encabezado, franja "todo el día" y grilla de horas */
+  .cal-grilla, .cal-horas { display: grid; grid-template-columns: 44px repeat(var(--columnas), minmax(0, 1fr)); }
+  .cal-cabecera { padding: 4px 0; text-align: center; font-size: 13px; cursor: pointer; border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
+  .cal-etiqueta { padding: 4px 4px 0 0; text-align: right; font-size: 11px; color: #777; }
+  .cal-todoeldia {
+    min-height: 28px;
+    padding: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-left: 1px solid rgba(0, 0, 0, 0.08);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+  }
+  .cal-scroll { height: 480px; overflow-y: auto; } /* se ven 12 horas, de 8 a 20 */
+  .cal-horas { height: 960px; }
+  .cal-reloj { position: relative; }
+  .cal-reloj span { position: absolute; right: 4px; transform: translateY(-50%); font-size: 11px; color: #777; }
+  .cal-columna {
+    position: relative;
+    border-left: 1px solid rgba(0, 0, 0, 0.08);
+    background-image: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.08) 0, rgba(0, 0, 0, 0.08) 1px, transparent 1px, transparent 40px);
+    cursor: pointer;
+  }
+  .cal-ahora { position: absolute; left: 0; right: 0; z-index: 2; border-top: 2px solid #d33; pointer-events: none; }
+
+  /* Chips de tareas: color de la tarea, o el del post-it de su estado */
+  .chip {
+    display: block;
+    width: 100%;
+    padding: 2px 5px;
+    border: none;
+    border-radius: 4px;
+    box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.15);
+    color: #222;
+    font-size: 12px;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .chip small { display: block; color: #555; font-size: 11px; }
+  .chip.vencida { color: #d33; box-shadow: inset 3px 0 0 #d33, 1px 2px 4px rgba(0, 0, 0, 0.15); }
+  .chip.hecha { opacity: 0.5; text-decoration: line-through; }
+  .cal-evento { position: absolute; z-index: 1; white-space: normal; }
+
+  /* Mes */
+  .cal-mes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-left: 1px solid rgba(0, 0, 0, 0.08); }
+  .cal-mes-cabecera { padding: 4px 0; text-align: center; font-size: 12px; color: #777; border-right: 1px solid rgba(0, 0, 0, 0.08); }
+  .cal-dia {
+    min-height: 92px;
+    padding: 3px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-right: 1px solid rgba(0, 0, 0, 0.08);
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+  }
+  .cal-dia > .cal-num { align-self: flex-start; }
+  .cal-dia.otro-mes > * { opacity: 0.45; }
+  .cal-mas { font-size: 11px; color: #555; }
+  .cal-puntos { display: flex; flex-wrap: wrap; gap: 3px; }
+  .cal-punto { width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15); }
+
+  /* Año */
+  .cal-anio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .cal-minimes h3 { margin: 0 0 4px; font-size: 13px; text-transform: capitalize; cursor: pointer; }
+  .cal-minimes .dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; text-align: center; font-size: 11px; }
+  .cal-minimes .letra { color: #999; }
+  .cal-minimes .d { padding: 2px 0; border-radius: 3px; cursor: pointer; }
+  .cal-minimes .d.hoy { background: #333; color: white; }
+  .cal-minimes .d i { display: block; width: 4px; height: 4px; margin: 1px auto 0; border-radius: 50%; background: #333; }
+  .cal-minimes .d.hoy i { background: white; }
+
+  .cal-leyenda { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 12px; color: #555; }
+  .cal-leyenda span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 4px; border-radius: 2px; vertical-align: -1px; background: var(--color); }
+
+  @media (max-width: 650px) {
+    .cal-anio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cal-dia { min-height: 56px; }
+  }
+
+  /* Ventanas: tarjeta de la tarea, panel de edición y preguntas (estilo .liga-panel) */
+  .modal-fondo { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, 0.25); }
+  .modal {
+    width: 400px;
+    max-width: 100%;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    background: #fffdf0;
+    border: 1px solid #e0d58a;
+    border-radius: 8px;
+    box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.18);
+    font-size: 14px;
+  }
+  .modal-cabecera { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 4px; padding: 8px 10px; background: #e0d58a; }
+  .modal-cabecera strong { flex: 1; }
+  .modal-cabecera button { border: none; background: none; font-size: 14px; color: #555; }
+  .modal-contenido { display: flex; flex-direction: column; gap: 10px; padding: 10px; }
+  .modal-contenido label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: #555; }
+  .modal-contenido label.en-linea { flex-direction: row; align-items: center; font-size: 14px; color: #222; }
+  .modal-contenido input, .modal-contenido select, .modal-contenido textarea { padding: 5px; border: 1px solid #ccc; border-radius: 4px; font: inherit; font-size: 14px; }
+  .modal-contenido input.numero { width: 56px; flex: none; }
+  .modal-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .modal-fila label { flex: 1; min-width: 140px; }
+  .modal-acciones { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px 12px; }
+  .modal-acciones button { padding: 6px 10px; border: 1px solid #aaa; border-radius: 4px; background: white; font-size: 13px; }
+  .modal-acciones .principal { border-color: #333; background: #333; color: white; }
+  .modal-acciones .peligro { margin-left: auto; border-color: #d33; color: #d33; }
+  .tarjeta-dato { margin: 0; }
+  .tarjeta-dato span { display: block; font-size: 12px; color: #777; }
+  .regla { display: flex; flex-direction: column; gap: 6px; padding: 6px; border: 1px dashed #e0d58a; border-radius: 6px; }
+  .regla-arriba { display: flex; gap: 6px; }
+  .regla-arriba select { flex: 1; }
+  .regla-arriba button, .otra-regla { border: none; background: none; color: #555; font-size: 13px; }
+  .otra-regla { align-self: flex-start; padding: 0; text-decoration: underline; }
+  .chips-dias { display: flex; gap: 4px; }
+  .chips-dias button { width: 30px; padding: 4px 0; border: 1px solid #ccc; border-radius: 4px; background: white; }
+  .chips-dias button.activo { border-color: #333; background: #333; color: white; }
+  .colores { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
+  .colores button { width: 24px; height: 24px; border: 2px solid rgba(0, 0, 0, 0.1); border-radius: 50%; }
+  .colores button.activo { border-color: #333; }
+  .resumen { padding: 6px 8px; border-radius: 4px; background: rgba(0, 0, 0, 0.04); font-size: 13px; }
+  .historial { font-size: 12px; color: #777; }
+
+  /* Mensaje corto que aparece arriba unos segundos */
+  .aviso-flotante { position: fixed; top: 16px; left: 50%; z-index: 300; transform: translateX(-50%); padding: 8px 14px; border-radius: 20px; background: #333; color: white; font-size: 14px; }
+
   /* Widget de la Liga Profesional, fijo en la esquina de abajo a la derecha */
   .liga { position: fixed; right: 16px; bottom: 16px; z-index: 100; font-size: 13px; }
   .liga-abrir {
@@ -191,19 +353,60 @@
 <h1>Mis Tareas</h1>
 <div class="fecha" id="fecha"></div>
 
-<div class="pestanas" id="pestanas"></div>
-
-<form id="formulario">
-  <input type="text" id="nuevaTarea" placeholder="Escribí una tarea y apretá Enter..." autofocus>
-  <button class="boton">Agregar</button>
-</form>
-
-<div class="tablero" id="tablero"></div>
-
-<div class="acciones">
-  <button onclick="renombrarProyecto()">Renombrar proyecto</button>
-  <button onclick="borrarProyecto()">Borrar proyecto</button>
+<!-- Selector de vista -->
+<div class="vistas" id="vistas">
+  <button class="pestana" data-vista="tablero">Tablero</button>
+  <button class="pestana" data-vista="calendario">Calendario</button>
 </div>
+
+<div id="vistaTablero">
+  <div class="pestanas" id="pestanas"></div>
+  <div class="aviso" id="aviso" hidden></div>
+
+  <form id="formulario">
+    <input type="text" id="nuevaTarea" placeholder="Escribí una tarea y apretá Enter..." autofocus>
+    <button type="button" class="boton-fecha" id="agregarConFecha" title="Agregar con fecha, horario o repetición">📅</button>
+    <button class="boton">Agregar</button>
+  </form>
+
+  <div class="tablero" id="tablero"></div>
+
+  <div class="acciones">
+    <button onclick="renombrarProyecto()">Renombrar proyecto</button>
+    <button onclick="borrarProyecto()">Borrar proyecto</button>
+  </div>
+</div>
+
+<div id="vistaCalendario" hidden>
+  <div class="cal-barra">
+    <button class="boton" id="calNueva">+ Nueva tarea</button>
+    <button class="cal-nav" id="calAnterior" title="Anterior">◀</button>
+    <button class="cal-nav" id="calHoy">Hoy</button>
+    <button class="cal-nav" id="calSiguiente" title="Siguiente">▶</button>
+    <strong id="calPeriodo"></strong>
+    <div class="cal-modos" id="calModos">
+      <button class="pestana" data-modo="dia">Día</button>
+      <button class="pestana" data-modo="semana">Semana</button>
+      <button class="pestana" data-modo="mes">Mes</button>
+      <button class="pestana" data-modo="anio">Año</button>
+    </div>
+  </div>
+  <div class="cal-filtros">
+    <label>Proyecto: <select id="calProyecto"></select></label>
+    <label><input type="checkbox" id="calFinalizadas"> Mostrar finalizadas</label>
+  </div>
+  <div id="calCuerpo"></div>
+  <div class="cal-leyenda">
+    <span style="--color: #ffeb7a">Pendiente</span>
+    <span style="--color: #b9dcff">En proceso</span>
+    <span style="--color: rgba(0, 0, 0, 0.08)">Feriado o no laborable</span>
+    <span style="--color: #d33">Vencida</span>
+  </div>
+</div>
+
+<!-- Ventana para la tarjeta de una tarea, el panel de edición y las preguntas -->
+<div class="modal-fondo" id="modal" hidden><div class="modal" id="modalCaja"></div></div>
+<div class="aviso-flotante" id="avisoFlotante" hidden></div>
 
 <!-- Widget de la Liga Profesional (esquina de abajo a la derecha) -->
 <div class="liga" id="liga">
@@ -253,7 +456,12 @@
   // ---------- DATOS ----------
   // Todo se guarda en el navegador (localStorage), así que no se pierde al cerrar.
   // Forma de los datos:
-  // { activo: "UNBOX DEVS", proyectos: { "UNBOX DEVS": [ {texto: "...", estado: "pendiente"}, ... ] } }
+  // { activo: "UNBOX DEVS", proyectos: { "UNBOX DEVS": [ {id: "t_...", texto: "...", estado: "pendiente"}, ... ] } }
+  // Cada tarea puede tener además (todo opcional):
+  //   fecha: "2026-12-11", horaInicio: "14:00", horaFin: "17:00", color: "lila", descripcion: "..."
+  //   repetir: { reglas: [...], desde, hasta, veces, duracionDias, noHabil }  -> tarea repetitiva
+  //   ocurrencias: { "2026-12-04": { estado: "finalizada" }, "2026-12-25": { salteada: true } }
+  // Las tareas repetitivas no van al tablero: viven en el calendario.
 
   // Los tres estados, en orden. Las flechas de cada post-it mueven la tarea por esta lista.
   const ESTADOS = [
@@ -278,10 +486,16 @@
   }
 
   // Las tareas de la versión anterior eran "hecha: true/false". Las pasamos a estados.
+  // Y cada tarea necesita un id para que el calendario la encuentre.
+  let contadorId = 0;
+  function nuevoId() {
+    return "t_" + Date.now() + "_" + contadorId++;
+  }
   for (const nombre in datos.proyectos) {
     for (const tarea of datos.proyectos[nombre]) {
       if (!tarea.estado) tarea.estado = tarea.hecha ? "finalizada" : "pendiente";
       delete tarea.hecha;
+      if (!tarea.id) tarea.id = nuevoId();
     }
   }
 
@@ -289,8 +503,346 @@
     localStorage.setItem("misTareas", JSON.stringify(datos));
   }
 
+  // Preferencias del calendario, aparte de las tareas: vista, modo, fecha en foco, filtro y finalizadas
+  let cal = Object.assign(
+    { vista: "tablero", modo: "semana", foco: hoyISO(), proyecto: "", finalizadas: false },
+    JSON.parse(localStorage.getItem("misTareasCalendario")) || {}
+  );
+
+  function guardarCal() {
+    localStorage.setItem("misTareasCalendario", JSON.stringify(cal));
+  }
+
+  // ---------- FERIADOS Y DÍAS NO LABORABLES ----------
+  // Ley 27.399 y Res. JGM 164/2025. Actualizar cada año: faltan los 3 días turísticos de 2027.
+  const FERIADOS = {
+    "2026-12-07": "No laborable con fines turísticos",
+    "2026-12-08": "Inmaculada Concepción",
+    "2026-12-25": "Navidad",
+    "2027-01-01": "Año Nuevo",
+    "2027-02-08": "Carnaval",
+    "2027-02-09": "Carnaval",
+    "2027-03-24": "Día de la Memoria",
+    "2027-03-25": "Jueves Santo (no laborable)",
+    "2027-03-26": "Viernes Santo",
+    "2027-04-02": "Malvinas",
+    "2027-05-01": "Día del Trabajador",
+    "2027-05-25": "Revolución de Mayo",
+    "2027-06-20": "Belgrano",
+    "2027-06-21": "Güemes (trasladado del 17/6)",
+    "2027-07-09": "Independencia",
+    "2027-08-16": "San Martín (trasladado del 17/8)",
+    "2027-10-11": "Diversidad Cultural (trasladado del 12/10)",
+    "2027-11-20": "Soberanía Nacional",
+    "2027-12-08": "Inmaculada Concepción",
+    "2027-12-25": "Navidad"
+  };
+
+  // Los 8 colores pastel que se le pueden poner a una tarea
+  const COLORES = {
+    amarillo: "#fff3a3", durazno: "#ffd9b8", rosa: "#ffc9dc", lila: "#e0cff7",
+    celeste: "#c9e4ff", menta: "#c4f0e0", verde: "#d6f2b8", gris: "#e4e4e4"
+  };
+  // Sin color propio, el chip usa el color del post-it de su estado
+  const COLOR_ESTADO = { pendiente: "#ffeb7a", proceso: "#b9dcff", finalizada: "#b8f0c4" };
+
+  // ---------- FECHAS ----------
+  // Las fechas son texto "AAAA-MM-DD" y las horas "HH:MM", sin zona horaria.
+  // Las cuentas se hacen en UTC para que nada se corra de día.
+  const DIAS_CORTOS = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"];
+  const DIAS_LARGOS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"];
+  const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+
+  function aFecha(iso) {
+    const [a, m, d] = iso.split("-").map(Number);
+    return new Date(Date.UTC(a, m - 1, d));
+  }
+  function aISO(fecha) {
+    return fecha.toISOString().slice(0, 10);
+  }
+  function isoDe(a, m, d) {
+    return a + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+  }
+  function hoyISO() {
+    const h = new Date();
+    return isoDe(h.getFullYear(), h.getMonth() + 1, h.getDate());
+  }
+  function masDias(iso, n) {
+    const f = aFecha(iso);
+    f.setUTCDate(f.getUTCDate() + n);
+    return aISO(f);
+  }
+  function diasEntre(desde, hasta) {
+    return Math.round((aFecha(hasta) - aFecha(desde)) / 86400000);
+  }
+  // 1 = lunes … 7 = domingo
+  function diaSemana(iso) {
+    return (aFecha(iso).getUTCDay() + 6) % 7 + 1;
+  }
+  function lunesDe(iso) {
+    return masDias(iso, 1 - diaSemana(iso));
+  }
+  // m va de 1 a 12
+  function ultimoDiaMes(a, m) {
+    return new Date(Date.UTC(a, m, 0)).getUTCDate();
+  }
+  function sumarMeses(iso, n) {
+    const f = aFecha(iso);
+    const total = f.getUTCFullYear() * 12 + f.getUTCMonth() + n;
+    const a = Math.floor(total / 12), m = total % 12 + 1;
+    return isoDe(a, m, Math.min(f.getUTCDate(), ultimoDiaMes(a, m)));
+  }
+  function esHabil(iso) {
+    return diaSemana(iso) <= 5 && !FERIADOS[iso];
+  }
+  function habilSiguiente(iso) {
+    while (!esHabil(iso)) iso = masDias(iso, 1);
+    return iso;
+  }
+  function habilAnterior(iso) {
+    while (!esHabil(iso)) iso = masDias(iso, -1);
+    return iso;
+  }
+  function minutosDe(hhmm) {
+    const [h, m] = hhmm.split(":").map(Number);
+    return h * 60 + m;
+  }
+  function hhmm(minutos) {
+    return String(Math.floor(minutos / 60)).padStart(2, "0") + ":" + String(minutos % 60).padStart(2, "0");
+  }
+  // "vie 11 dic"
+  function fechaCorta(iso) {
+    const f = aFecha(iso);
+    return DIAS_CORTOS[diaSemana(iso) - 1] + " " + f.getUTCDate() + " " + MESES_CORTOS[f.getUTCMonth()];
+  }
+  // "14:00–17:00", o "" si es todo el día
+  function horario(x) {
+    return x.horaInicio ? x.horaInicio + "–" + (x.horaFin || "") : "";
+  }
+  function esc(texto) {
+    return String(texto == null ? "" : texto).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  }
+  function listaY(items) {
+    return items.length <= 1 ? (items[0] || "") : items.slice(0, -1).join(", ") + " y " + items[items.length - 1];
+  }
+
+  // ---------- TAREAS REPETITIVAS ----------
+  // Las ocurrencias no se guardan: se calculan desde las reglas para el rango que se mira.
+  // Solo se guardan las excepciones (estado, movida o salteada) en tarea.ocurrencias,
+  // con la fecha que da la regla como clave.
+  const TIPOS_REGLA = [
+    ["semanal", "Cada semana"],
+    ["mensualDias", "Cada mes, en días fijos (ej. el 1 y el 15)"],
+    ["mensualOrdinal", "Cada mes, un día de la semana (ej. primer lunes)"],
+    ["mensualHabil", "Cada mes, el primer o último día hábil"],
+    ["mensualHabilHasta", "Cada mes, el último hábil hasta un día"],
+    ["anual", "Cada año, en una fecha"]
+  ];
+  // Estas reglas ya caen en día hábil, así que no se ajustan
+  const REGLAS_HABILES = ["mensualHabil", "mensualHabilHasta"];
+  const ORDENES = [[1, "primer"], [2, "segundo"], [3, "tercer"], [4, "cuarto"], [-1, "último"]];
+
+  // Fechas que da una regla entre "desde" y "tope", todavía sin ajustar por días no hábiles
+  function fechasDeRegla(regla, desde, tope) {
+    const fechas = [];
+    const cada = Math.max(1, Number(regla.cada) || 1);
+    if (regla.tipo === "semanal") {
+      // Las semanas se cuentan desde la semana de "desde": cada 2 = una sí, una no
+      for (let lunes = lunesDe(desde), n = 0; lunes <= tope; lunes = masDias(lunes, 7), n++) {
+        if (n % cada === 0) for (const dia of regla.dias || []) fechas.push(masDias(lunes, Number(dia) - 1));
+      }
+    } else if (regla.tipo === "anual") {
+      for (let a = Number(desde.slice(0, 4)); isoDe(a, 1, 1) <= tope; a++) {
+        fechas.push(isoDe(a, regla.mes, Math.min(regla.dia, ultimoDiaMes(a, regla.mes))));
+      }
+    } else {
+      // Los meses se cuentan desde el mes de "desde": bimestral desde enero cae en enero, marzo, mayo...
+      let a = Number(desde.slice(0, 4)), m = Number(desde.slice(5, 7));
+      for (let n = 0; isoDe(a, m, 1) <= tope; n++) {
+        if (n % cada === 0) fechas.push(...fechasDelMes(regla, a, m));
+        if (++m > 12) { m = 1; a++; }
+      }
+    }
+    return fechas.filter(f => f >= desde && f <= tope);
+  }
+
+  function fechasDelMes(regla, a, m) {
+    const ultimo = ultimoDiaMes(a, m);
+    if (regla.tipo === "mensualDias") {
+      // Si el mes no tiene ese día (ej. 31 en abril), va el último día del mes
+      return (regla.dias || []).map(d => isoDe(a, m, Math.min(Number(d), ultimo)));
+    }
+    if (regla.tipo === "mensualOrdinal") {
+      const coinciden = [];
+      for (let d = 1; d <= ultimo; d++) if (diaSemana(isoDe(a, m, d)) === Number(regla.diaSemana)) coinciden.push(isoDe(a, m, d));
+      const elegido = Number(regla.orden) === -1 ? coinciden[coinciden.length - 1] : coinciden[Number(regla.orden) - 1];
+      return elegido ? [elegido] : [];
+    }
+    if (regla.tipo === "mensualHabil") {
+      return [regla.cual === "ultimo" ? habilAnterior(isoDe(a, m, ultimo)) : habilSiguiente(isoDe(a, m, 1))];
+    }
+    if (regla.tipo === "mensualHabilHasta") {
+      return [habilAnterior(isoDe(a, m, Math.min(Number(regla.dia), ultimo)))];
+    }
+    return [];
+  }
+
+  // Mueve una fecha según "si cae en día no hábil"
+  function ajustar(iso, modo) {
+    if (modo === "mantener") return iso;
+    return modo === "anterior" ? habilAnterior(iso) : habilSiguiente(iso);
+  }
+
+  // Ocurrencias de una tarea repetitiva que tocan el rango [inicio, fin], ya ajustadas y con sus excepciones
+  function ocurrenciasDe(tarea, inicio, fin) {
+    const rep = tarea.repetir;
+    const duracion = Math.max(1, Number(rep.duracionDias) || 1);
+    // Se calcula siempre desde el principio para poder contar "N veces".
+    // El margen cubre las que se corren de día o duran varios días.
+    let tope = masDias(fin, 10 + duracion);
+    if (rep.hasta && rep.hasta < tope) tope = rep.hasta;
+    const deReglaHabil = {};
+    for (const regla of rep.reglas) {
+      for (const f of fechasDeRegla(regla, rep.desde, tope)) {
+        deReglaHabil[f] = deReglaHabil[f] || REGLAS_HABILES.includes(regla.tipo);
+      }
+    }
+    let claves = Object.keys(deReglaHabil).sort();
+    if (rep.veces) claves = claves.slice(0, rep.veces);
+
+    const lista = [];
+    for (const clave of claves) {
+      const ex = (tarea.ocurrencias || {})[clave] || {};
+      if (ex.salteada) continue;
+      let ini = deReglaHabil[clave] ? clave : ajustar(clave, rep.noHabil);
+      // El fin se cuenta desde la fecha de la regla; si cae en no hábil, se adelanta al hábil anterior
+      let finOc = ini;
+      if (duracion > 1) {
+        finOc = habilAnterior(masDias(clave, duracion - 1));
+        if (finOc < ini) finOc = ini;
+      }
+      // Ocurrencia movida a otro día: se corre entera, con la misma duración
+      if (ex.fecha) {
+        finOc = masDias(ex.fecha, diasEntre(ini, finOc));
+        ini = ex.fecha;
+      }
+      if (finOc < inicio || ini > fin) continue;
+      lista.push({
+        tarea, clave, inicio: ini, fin: finOc,
+        estado: ex.estado || "pendiente",
+        texto: ex.texto || tarea.texto,
+        descripcion: "descripcion" in ex ? ex.descripcion : tarea.descripcion,
+        horaInicio: "horaInicio" in ex ? ex.horaInicio : tarea.horaInicio,
+        horaFin: "horaFin" in ex ? ex.horaFin : tarea.horaFin
+      });
+    }
+    return lista;
+  }
+
+  // Todo lo que va al calendario entre inicio y fin: tareas con fecha y ocurrencias de las repetitivas
+  function itemsEnRango(inicio, fin) {
+    const items = [];
+    const hoy = hoyISO();
+    for (const proyecto in datos.proyectos) {
+      if (cal.proyecto && cal.proyecto !== proyecto) continue;
+      for (const tarea of datos.proyectos[proyecto]) {
+        if (tarea.repetir) {
+          for (const oc of ocurrenciasDe(tarea, inicio, fin)) items.push(Object.assign(oc, { proyecto, repetitiva: true }));
+        } else if (tarea.fecha && tarea.fecha >= inicio && tarea.fecha <= fin) {
+          items.push({
+            tarea, proyecto, repetitiva: false, clave: null,
+            inicio: tarea.fecha, fin: tarea.fecha, estado: tarea.estado, texto: tarea.texto,
+            descripcion: tarea.descripcion, horaInicio: tarea.horaInicio, horaFin: tarea.horaFin
+          });
+        }
+      }
+    }
+    items.forEach(it => it.vencida = it.estado !== "finalizada" && it.fin < hoy);
+    return items.filter(it => cal.finalizadas || it.estado !== "finalizada").sort(ordenarItems);
+  }
+
+  // Primero las de todo el día, después por hora
+  function ordenarItems(a, b) {
+    return (a.horaInicio || "").localeCompare(b.horaInicio || "") || a.texto.localeCompare(b.texto);
+  }
+
+  // Ocurrencias de tareas repetitivas que ya pasaron y no se cerraron, de todos los proyectos
+  function repetitivasVencidas() {
+    const ayer = masDias(hoyISO(), -1);
+    const vencidas = [];
+    for (const proyecto in datos.proyectos) {
+      for (const tarea of datos.proyectos[proyecto]) {
+        if (!tarea.repetir || tarea.repetir.desde > ayer) continue;
+        vencidas.push(...ocurrenciasDe(tarea, tarea.repetir.desde, ayer).filter(oc => oc.fin <= ayer && oc.estado !== "finalizada"));
+      }
+    }
+    return vencidas.sort((a, b) => a.inicio.localeCompare(b.inicio));
+  }
+
+  // "Todos los viernes, 14:00–17:00. Si cae en feriado o fin de semana, el hábil anterior."
+  function textoRegla(r) {
+    const cadaMes = Number(r.cada) > 1 ? ", cada " + r.cada + " meses" : " de cada mes";
+    switch (r.tipo) {
+      case "semanal": {
+        const dias = (r.dias || []).slice().sort().map(d => DIAS_LARGOS[d - 1] + (d >= 6 ? "s" : ""));
+        return (Number(r.cada) > 1 ? "cada " + r.cada + " semanas, los " : "todos los ") + listaY(dias);
+      }
+      case "mensualDias":
+        return "el " + listaY((r.dias || []).slice().sort((a, b) => a - b).map(String)).replace(/ y /, " y el ").replace(/, /g, ", el ") + cadaMes;
+      case "mensualOrdinal":
+        return "el " + ORDENES.find(o => o[0] === Number(r.orden))[1] + " " + DIAS_LARGOS[r.diaSemana - 1] + cadaMes;
+      case "mensualHabil":
+        return "el " + (r.cual === "ultimo" ? "último" : "primer") + " día hábil" + cadaMes;
+      case "mensualHabilHasta":
+        return "el último hábil hasta el " + r.dia + cadaMes;
+      case "anual":
+        return "todos los " + r.dia + " de " + MESES[r.mes - 1];
+    }
+    return "";
+  }
+
+  function describirRepetir(rep, horas) {
+    if (!rep || !rep.reglas.length) return "";
+    let texto = listaY(rep.reglas.map(textoRegla));
+    texto = texto.charAt(0).toUpperCase() + texto.slice(1);
+    texto += horario(horas) ? ", " + horario(horas) : ", todo el día";
+    if (rep.duracionDias > 1) texto += ", durante " + rep.duracionDias + " días";
+    texto += ".";
+    if (rep.reglas.some(r => !REGLAS_HABILES.includes(r.tipo))) {
+      texto += " Si cae en feriado o fin de semana, " +
+        ({ anterior: "el hábil anterior", mantener: "queda igual" }[rep.noHabil] || "el hábil siguiente") + ".";
+    }
+    if (rep.desde) {
+      const f = aFecha(rep.desde);
+      texto += " Desde el " + f.getUTCDate() + "/" + (f.getUTCMonth() + 1) + "/" + f.getUTCFullYear();
+      if (rep.hasta) texto += " hasta el " + rep.hasta.split("-").reverse().join("/");
+      else if (rep.veces) texto += ", " + rep.veces + " veces";
+      texto += ".";
+    }
+    return texto;
+  }
+
+  // Cambia la excepción guardada de una ocurrencia. Un valor undefined borra ese dato.
+  function ponerExcepcion(tarea, clave, cambios) {
+    const ex = Object.assign({}, (tarea.ocurrencias || {})[clave], cambios);
+    for (const k in ex) if (ex[k] === undefined) delete ex[k];
+    tarea.ocurrencias = tarea.ocurrencias || {};
+    if (Object.keys(ex).length) tarea.ocurrencias[clave] = ex;
+    else delete tarea.ocurrencias[clave];
+  }
+
   // ---------- DIBUJAR LA PANTALLA ----------
   function dibujar() {
+    // Selector Tablero | Calendario
+    document.querySelectorAll("#vistas button").forEach(b => b.classList.toggle("activa", b.dataset.vista === cal.vista));
+    document.getElementById("vistaTablero").hidden = cal.vista !== "tablero";
+    document.getElementById("vistaCalendario").hidden = cal.vista !== "calendario";
+    if (cal.vista === "calendario") {
+      dibujarCalendario();
+      return;
+    }
+
     // Pestañas
     const pestanas = document.getElementById("pestanas");
     pestanas.innerHTML = "";
@@ -307,10 +859,23 @@
     nueva.onclick = nuevoProyecto;
     pestanas.appendChild(nueva);
 
-    // Una columna por estado, con los post-its de ese estado adentro
+    // Aviso de repetitivas vencidas: lleva al calendario, a la más antigua
+    const vencidas = repetitivasVencidas();
+    const aviso = document.getElementById("aviso");
+    aviso.hidden = vencidas.length === 0;
+    aviso.innerHTML = "";
+    if (vencidas.length) {
+      aviso.append(vencidas.length === 1 ? "1 tarea repetitiva vencida · " : vencidas.length + " tareas repetitivas vencidas · ");
+      agregarBoton(aviso, "Ver", () => { cal.proyecto = ""; irA("dia", vencidas[0].inicio); });
+    }
+
+    // Una columna por estado, con los post-its de ese estado adentro.
+    // Las tareas repetitivas no aparecen: viven en el calendario.
     const tablero = document.getElementById("tablero");
     tablero.innerHTML = "";
-    const tareas = datos.proyectos[datos.activo] || [];
+    const todas = datos.proyectos[datos.activo] || [];
+    const tareas = todas.filter(t => !t.repetir);
+    const hoy = hoyISO();
 
     ESTADOS.forEach((estado, posicion) => {
       const columna = document.createElement("div");
@@ -331,9 +896,25 @@
 
       deEsteEstado.forEach(tarea => {
         const li = document.createElement("li");
+        li.dataset.id = tarea.id;
 
         const texto = document.createElement("span");
         texto.textContent = tarea.texto;
+        li.appendChild(texto);
+
+        // Con fecha: "vie 11 dic · 14:00–17:00", en rojo si ya pasó y no está finalizada
+        if (tarea.fecha) {
+          const etiqueta = document.createElement("small");
+          etiqueta.className = "etiqueta-fecha" + (tarea.fecha < hoy && tarea.estado !== "finalizada" ? " vencida" : "");
+          etiqueta.textContent = fechaCorta(tarea.fecha) + (horario(tarea) ? " · " + horario(tarea) : "");
+          li.appendChild(etiqueta);
+        }
+
+        const editar = document.createElement("button");
+        editar.className = "editar";
+        editar.textContent = "✎";
+        editar.title = "Fecha, horario, repetir, color y descripción";
+        editar.onclick = () => abrirEditor({ tarea, proyecto: datos.activo });
 
         const borrar = document.createElement("button");
         borrar.className = "borrar";
@@ -341,7 +922,7 @@
         borrar.title = "Borrar tarea";
         borrar.onclick = () => {
           if (!confirm("¿Borrar la tarea \"" + tarea.texto + "\"?")) return;
-          tareas.splice(tareas.indexOf(tarea), 1);
+          todas.splice(todas.indexOf(tarea), 1);
           guardar();
           dibujar();
         };
@@ -365,13 +946,726 @@
         }
         flechas.append(atras, adelante);
 
-        li.append(texto, borrar, flechas);
+        li.append(editar, borrar, flechas);
         lista.appendChild(li);
       });
 
       columna.appendChild(lista);
       tablero.appendChild(columna);
     });
+  }
+
+  function agregarBoton(padre, texto, alClic, clase) {
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.textContent = texto;
+    if (clase) boton.className = clase;
+    boton.onclick = alClic;
+    padre.appendChild(boton);
+    return boton;
+  }
+
+  // ---------- CALENDARIO ----------
+  const ALTO_HORA = 40; // px por hora en Día y Semana
+
+  function esCelular() {
+    return window.innerWidth < 650;
+  }
+
+  // Las tareas nuevas del calendario van al proyecto filtrado, o al activo del tablero
+  function proyectoParaNuevas() {
+    return cal.proyecto || datos.activo;
+  }
+
+  function irA(modo, iso) {
+    cal.vista = "calendario";
+    cal.modo = modo;
+    cal.foco = iso;
+    guardarCal();
+    dibujar();
+  }
+
+  function navegar(paso) {
+    if (cal.modo === "dia") cal.foco = masDias(cal.foco, paso);
+    else if (cal.modo === "semana") cal.foco = masDias(cal.foco, paso * (esCelular() ? 3 : 7));
+    else if (cal.modo === "mes") cal.foco = sumarMeses(cal.foco, paso);
+    else cal.foco = sumarMeses(cal.foco, paso * 12);
+    guardarCal();
+    dibujar();
+  }
+
+  // Días que se ven en Día y Semana. En el celular, Semana muestra 3 días desde la fecha en foco.
+  function diasVisibles() {
+    if (cal.modo === "dia") return [cal.foco];
+    const inicio = esCelular() ? cal.foco : lunesDe(cal.foco);
+    return Array.from({ length: esCelular() ? 3 : 7 }, (_, i) => masDias(inicio, i));
+  }
+
+  // "viernes 4 dic 2026", "7 – 13 dic 2026", "diciembre 2026" o "2026"
+  function textoPeriodo() {
+    const f = aFecha(cal.foco);
+    if (cal.modo === "anio") return String(f.getUTCFullYear());
+    if (cal.modo === "mes") return MESES[f.getUTCMonth()] + " " + f.getUTCFullYear();
+    if (cal.modo === "dia") return DIAS_LARGOS[diaSemana(cal.foco) - 1] + " " + f.getUTCDate() + " " + MESES_CORTOS[f.getUTCMonth()] + " " + f.getUTCFullYear();
+    const dias = diasVisibles();
+    const a = aFecha(dias[0]), b = aFecha(dias[dias.length - 1]);
+    let desde = String(a.getUTCDate());
+    if (a.getUTCMonth() !== b.getUTCMonth()) desde += " " + MESES_CORTOS[a.getUTCMonth()];
+    if (a.getUTCFullYear() !== b.getUTCFullYear()) desde += " " + a.getUTCFullYear();
+    return desde + " – " + b.getUTCDate() + " " + MESES_CORTOS[b.getUTCMonth()] + " " + b.getUTCFullYear();
+  }
+
+  function dibujarCalendario() {
+    document.querySelectorAll("#calModos button").forEach(b => b.classList.toggle("activa", b.dataset.modo === cal.modo));
+    if (cal.proyecto && !datos.proyectos[cal.proyecto]) cal.proyecto = "";
+    const filtro = document.getElementById("calProyecto");
+    filtro.innerHTML = '<option value="">Todos</option>' +
+      Object.keys(datos.proyectos).map(p => '<option value="' + esc(p) + '">' + esc(p) + "</option>").join("");
+    filtro.value = cal.proyecto;
+    document.getElementById("calFinalizadas").checked = cal.finalizadas;
+    document.getElementById("calPeriodo").textContent = textoPeriodo();
+
+    // Si se redibuja el mismo período (por ejemplo, al cerrar una tarea), la grilla no vuelve a saltar a las 8
+    const cuerpo = document.getElementById("calCuerpo");
+    const clave = cal.modo + cal.foco + esCelular();
+    const scrollPrevio = cuerpo.dataset.clave === clave && cuerpo.querySelector(".cal-scroll") ? cuerpo.querySelector(".cal-scroll").scrollTop : null;
+    cuerpo.dataset.clave = clave;
+    cuerpo.innerHTML = "";
+    if (cal.modo === "mes") dibujarMes(cuerpo);
+    else if (cal.modo === "anio") dibujarAnio(cuerpo);
+    else dibujarGrilla(cuerpo, diasVisibles(), scrollPrevio);
+  }
+
+  // Un chip del calendario: color de la tarea si tiene; si no, el del post-it de su estado
+  function chip(it, conHora) {
+    const c = document.createElement("button");
+    c.type = "button";
+    c.className = "chip" + (it.estado === "finalizada" ? " hecha" : "") + (it.vencida ? " vencida" : "");
+    c.style.background = it.tarea.color ? COLORES[it.tarea.color] : COLOR_ESTADO[it.estado];
+    c.textContent = it.texto + (it.repetitiva ? " ↻" : "");
+    if (conHora && it.horaInicio) {
+      const horas = document.createElement("small");
+      horas.textContent = horario(it);
+      c.appendChild(horas);
+    }
+    c.title = it.texto + (horario(it) ? " · " + horario(it) : "") + (it.vencida ? " · vencida" : "");
+    c.onclick = e => { e.stopPropagation(); abrirTarjeta(it); };
+    return c;
+  }
+
+  // Reparte en carriles los eventos que se pisan, para dibujarlos uno al lado del otro
+  function ubicarEnCarriles(eventos) {
+    eventos.sort((a, b) => a.ini - b.ini || b.fin - a.fin);
+    let grupo = [], finGrupo = -1, carriles = [];
+    const cerrarGrupo = () => grupo.forEach(e => e.carriles = carriles.length);
+    for (const e of eventos) {
+      if (grupo.length && e.ini >= finGrupo) {
+        cerrarGrupo();
+        grupo = [];
+        carriles = [];
+      }
+      let c = carriles.findIndex(fin => fin <= e.ini);
+      if (c === -1) c = carriles.length;
+      carriles[c] = e.fin;
+      e.carril = c;
+      grupo.push(e);
+      finGrupo = Math.max(finGrupo, e.fin);
+    }
+    cerrarGrupo();
+  }
+
+  // Día y Semana: encabezado, franja "todo el día" y grilla de horas (se ven de 8 a 20, con desplazamiento)
+  function dibujarGrilla(cuerpo, dias, scrollPrevio) {
+    const items = itemsEnRango(dias[0], dias[dias.length - 1]);
+    const hoy = hoyISO();
+
+    const arriba = document.createElement("div");
+    arriba.className = "cal-grilla";
+    arriba.style.setProperty("--columnas", dias.length);
+    arriba.appendChild(document.createElement("div"));
+    for (const d of dias) {
+      const cabecera = document.createElement("div");
+      cabecera.className = "cal-cabecera";
+      cabecera.innerHTML = DIAS_CORTOS[diaSemana(d) - 1] + ' <span class="cal-num' + (d === hoy ? " hoy" : "") + '">' + Number(d.slice(8)) + "</span>";
+      cabecera.title = "Ver el día";
+      cabecera.onclick = () => irA("dia", d);
+      arriba.appendChild(cabecera);
+    }
+    const etiqueta = document.createElement("div");
+    etiqueta.className = "cal-etiqueta";
+    etiqueta.textContent = "todo el día";
+    arriba.appendChild(etiqueta);
+    for (const d of dias) {
+      const celda = document.createElement("div");
+      celda.className = "cal-todoeldia" + (esHabil(d) ? "" : " no-habil");
+      if (FERIADOS[d]) celda.insertAdjacentHTML("beforeend", '<span class="feriado-nombre">' + esc(FERIADOS[d]) + "</span>");
+      items.filter(it => !it.horaInicio && it.inicio <= d && it.fin >= d).forEach(it => celda.appendChild(chip(it)));
+      celda.onclick = e => {
+        if (e.target === celda) abrirEditor({ nueva: true, proyecto: proyectoParaNuevas(), fecha: d });
+      };
+      arriba.appendChild(celda);
+    }
+
+    const scroll = document.createElement("div");
+    scroll.className = "cal-scroll";
+    const horas = document.createElement("div");
+    horas.className = "cal-horas";
+    horas.style.setProperty("--columnas", dias.length);
+    const reloj = document.createElement("div");
+    reloj.className = "cal-reloj";
+    for (let h = 1; h < 24; h++) reloj.insertAdjacentHTML("beforeend", '<span style="top: ' + h * ALTO_HORA + 'px">' + hhmm(h * 60) + "</span>");
+    horas.appendChild(reloj);
+
+    for (const d of dias) {
+      const columna = document.createElement("div");
+      columna.className = "cal-columna" + (esHabil(d) ? "" : " no-habil");
+      const eventos = items.filter(it => it.horaInicio && it.inicio <= d && it.fin >= d).map(it => {
+        const ini = minutosDe(it.horaInicio);
+        const fin = it.horaFin && minutosDe(it.horaFin) > ini ? minutosDe(it.horaFin) : ini + 60;
+        return { it, ini, fin };
+      });
+      ubicarEnCarriles(eventos);
+      for (const e of eventos) {
+        const c = chip(e.it, true);
+        c.classList.add("cal-evento");
+        c.style.top = e.ini / 60 * ALTO_HORA + "px";
+        c.style.height = Math.max(20, (e.fin - e.ini) / 60 * ALTO_HORA - 2) + "px";
+        c.style.left = e.carril / e.carriles * 100 + "%";
+        c.style.width = "calc(" + 100 / e.carriles + "% - 2px)";
+        columna.appendChild(c);
+      }
+      // Línea roja en la hora actual
+      if (d === hoy) {
+        const ahora = new Date();
+        const linea = document.createElement("div");
+        linea.className = "cal-ahora";
+        linea.style.top = (ahora.getHours() * 60 + ahora.getMinutes()) / 60 * ALTO_HORA + "px";
+        columna.appendChild(linea);
+      }
+      // Clic en un hueco: tarea nueva con ese día y esa hora
+      columna.onclick = e => {
+        if (e.target !== columna) return;
+        const h = Math.floor(e.offsetY / ALTO_HORA);
+        abrirEditor({ nueva: true, proyecto: proyectoParaNuevas(), fecha: d, horaInicio: hhmm(h * 60), horaFin: hhmm(Math.min(h * 60 + 60, 23 * 60 + 59)) });
+      };
+      horas.appendChild(columna);
+    }
+    scroll.appendChild(horas);
+    cuerpo.append(arriba, scroll);
+    scroll.scrollTop = scrollPrevio == null ? 8 * ALTO_HORA : scrollPrevio;
+  }
+
+  // Mes: semanas de lunes a domingo, hasta 3 chips por día y "+N más". En el celular, puntos.
+  function dibujarMes(cuerpo) {
+    const a = Number(cal.foco.slice(0, 4)), m = Number(cal.foco.slice(5, 7));
+    const inicio = lunesDe(isoDe(a, m, 1));
+    const fin = masDias(lunesDe(isoDe(a, m, ultimoDiaMes(a, m))), 6);
+    const items = itemsEnRango(inicio, fin);
+    const hoy = hoyISO();
+    const mes = document.createElement("div");
+    mes.className = "cal-mes";
+    DIAS_CORTOS.forEach(n => mes.insertAdjacentHTML("beforeend", '<div class="cal-mes-cabecera">' + n + "</div>"));
+    for (let d = inicio; d <= fin; d = masDias(d, 1)) {
+      const celda = document.createElement("div");
+      celda.className = "cal-dia" + (Number(d.slice(5, 7)) !== m ? " otro-mes" : "") + (esHabil(d) ? "" : " no-habil");
+      celda.innerHTML = '<span class="cal-num' + (d === hoy ? " hoy" : "") + '">' + Number(d.slice(8)) + "</span>";
+      if (FERIADOS[d]) celda.insertAdjacentHTML("beforeend", '<span class="feriado-nombre">' + esc(FERIADOS[d]) + "</span>");
+      const delDia = items.filter(it => it.inicio <= d && it.fin >= d);
+      if (esCelular()) {
+        const puntos = document.createElement("div");
+        puntos.className = "cal-puntos";
+        delDia.forEach(it => {
+          const p = document.createElement("span");
+          p.className = "cal-punto";
+          p.style.background = it.vencida ? "#d33" : it.tarea.color ? COLORES[it.tarea.color] : COLOR_ESTADO[it.estado];
+          puntos.appendChild(p);
+        });
+        celda.appendChild(puntos);
+      } else {
+        delDia.slice(0, 3).forEach(it => celda.appendChild(chip(it)));
+        if (delDia.length > 3) celda.insertAdjacentHTML("beforeend", '<span class="cal-mas">+' + (delDia.length - 3) + " más</span>");
+      }
+      celda.onclick = () => irA("dia", d);
+      mes.appendChild(celda);
+    }
+    cuerpo.appendChild(mes);
+  }
+
+  // Año: 12 mini-meses con un punto en los días con tareas, más intenso cuantas más haya
+  function dibujarAnio(cuerpo) {
+    const a = Number(cal.foco.slice(0, 4));
+    const cuenta = {};
+    for (const it of itemsEnRango(isoDe(a, 1, 1), isoDe(a, 12, 31))) {
+      for (let d = it.inicio; d <= it.fin; d = masDias(d, 1)) cuenta[d] = (cuenta[d] || 0) + 1;
+    }
+    const hoy = hoyISO();
+    const anio = document.createElement("div");
+    anio.className = "cal-anio";
+    for (let m = 1; m <= 12; m++) {
+      const mini = document.createElement("div");
+      mini.className = "cal-minimes";
+      const titulo = document.createElement("h3");
+      titulo.textContent = MESES[m - 1];
+      titulo.onclick = () => irA("mes", isoDe(a, m, 1));
+      const grilla = document.createElement("div");
+      grilla.className = "dias";
+      "LMXJVSD".split("").forEach(l => grilla.insertAdjacentHTML("beforeend", '<span class="letra">' + l + "</span>"));
+      for (let i = 1; i < diaSemana(isoDe(a, m, 1)); i++) grilla.appendChild(document.createElement("span"));
+      for (let n = 1; n <= ultimoDiaMes(a, m); n++) {
+        const d = isoDe(a, m, n);
+        const dia = document.createElement("span");
+        dia.className = "d" + (d === hoy ? " hoy" : "") + (esHabil(d) ? "" : " no-habil");
+        dia.textContent = n;
+        if (FERIADOS[d]) dia.title = FERIADOS[d];
+        if (cuenta[d]) {
+          const punto = document.createElement("i");
+          punto.style.opacity = Math.min(1, 0.25 + 0.25 * cuenta[d]);
+          dia.appendChild(punto);
+        }
+        dia.onclick = () => irA("dia", d);
+        grilla.appendChild(dia);
+      }
+      mini.append(titulo, grilla);
+      anio.appendChild(mini);
+    }
+    cuerpo.appendChild(anio);
+  }
+
+  // ---------- VENTANAS ----------
+  function abrirModal() {
+    const caja = document.getElementById("modalCaja");
+    caja.innerHTML = "";
+    document.getElementById("modal").hidden = false;
+    return caja;
+  }
+
+  function cerrarModal() {
+    document.getElementById("modal").hidden = true;
+  }
+
+  // Ventanita con una pregunta y un botón por opción: [["Solo esta ocurrencia", función], ...]
+  function preguntar(titulo, opciones) {
+    const caja = abrirModal();
+    caja.innerHTML = '<div class="modal-cabecera"><strong></strong><button data-cerrar title="Cerrar">✕</button></div><div class="modal-acciones"></div>';
+    caja.querySelector("strong").textContent = titulo;
+    const acciones = caja.querySelector(".modal-acciones");
+    opciones.forEach(([texto, accion]) => agregarBoton(acciones, texto, accion));
+    agregarBoton(acciones, "Cancelar", cerrarModal);
+  }
+
+  let temporizadorAviso;
+  function avisar(texto) {
+    const aviso = document.getElementById("avisoFlotante");
+    aviso.textContent = texto;
+    aviso.hidden = false;
+    clearTimeout(temporizadorAviso);
+    temporizadorAviso = setTimeout(() => aviso.hidden = true, 2500);
+  }
+
+  // Tarjeta que aparece al hacer clic en una tarea del calendario
+  function abrirTarjeta(it) {
+    const t = it.tarea;
+    const posicion = ESTADOS.findIndex(e => e.id === it.estado);
+    const dato = (nombre, valor) => '<p class="tarjeta-dato"><span>' + nombre + "</span>" + esc(valor) + "</p>";
+    const caja = abrirModal();
+    caja.innerHTML =
+      '<div class="modal-cabecera"><strong></strong><button data-cerrar title="Cerrar">✕</button></div>' +
+      '<div class="modal-contenido">' +
+      dato("Proyecto", it.proyecto) +
+      dato("Fecha", fechaCorta(it.inicio) + (it.fin !== it.inicio ? " – " + fechaCorta(it.fin) : "")) +
+      dato("Horario", horario(it) || "Todo el día") +
+      (it.repetitiva ? dato("Se repite", describirRepetir(t.repetir, t)) : "") +
+      dato("Estado", ESTADOS[posicion].titulo + (it.vencida ? " · vencida" : "")) +
+      (it.descripcion ? dato("Descripción", it.descripcion) : "") +
+      '</div><div class="modal-acciones"></div>';
+    caja.querySelector("strong").textContent = it.texto + (it.repetitiva ? " ↻" : "");
+    const acciones = caja.querySelector(".modal-acciones");
+
+    agregarBoton(acciones, "Editar", () => {
+      if (!it.repetitiva) return abrirEditor({ tarea: t, proyecto: it.proyecto });
+      preguntar("¿Qué querés editar?", [
+        ["Solo esta ocurrencia", () => abrirEditorOcurrencia(it)],
+        ["Todas", () => abrirEditor({ tarea: t, proyecto: it.proyecto })]
+      ]);
+    });
+
+    const siguiente = posicion < ESTADOS.length - 1 ? ESTADOS[posicion + 1] : ESTADOS[0];
+    agregarBoton(acciones, posicion < ESTADOS.length - 1 ? "Pasar a " + siguiente.titulo : "Volver a Pendiente", () => {
+      if (it.repetitiva) ponerExcepcion(t, it.clave, { estado: siguiente.id === "pendiente" ? undefined : siguiente.id });
+      else t.estado = siguiente.id;
+      guardar();
+      cerrarModal();
+      dibujar();
+    }, "principal");
+
+    if (it.repetitiva) {
+      agregarBoton(acciones, "Saltear", () => {
+        ponerExcepcion(t, it.clave, { salteada: true });
+        guardar();
+        cerrarModal();
+        dibujar();
+        avisar("Ocurrencia salteada");
+      });
+    } else {
+      agregarBoton(acciones, "Ver en el tablero", () => {
+        cal.vista = "tablero";
+        datos.activo = it.proyecto;
+        guardar();
+        guardarCal();
+        cerrarModal();
+        dibujar();
+        const li = document.querySelector('#tablero li[data-id="' + t.id + '"]');
+        if (li) {
+          li.scrollIntoView({ block: "center", behavior: "smooth" });
+          li.classList.add("resaltada");
+          setTimeout(() => li.classList.remove("resaltada"), 2000);
+        }
+      });
+    }
+
+    agregarBoton(acciones, "Borrar", () => {
+      const borrarEntera = () => {
+        if (!confirm("¿Borrar la tarea \"" + t.texto + "\"" + (it.repetitiva ? " con todas sus repeticiones" : "") + "?")) return;
+        const lista = datos.proyectos[it.proyecto];
+        lista.splice(lista.indexOf(t), 1);
+        guardar();
+        cerrarModal();
+        dibujar();
+      };
+      if (!it.repetitiva) return borrarEntera();
+      preguntar("¿Qué querés borrar?", [
+        ["Solo esta ocurrencia", () => { ponerExcepcion(t, it.clave, { salteada: true }); guardar(); cerrarModal(); dibujar(); }],
+        ["Toda la tarea", borrarEntera]
+      ]);
+    }, "peligro");
+  }
+
+  // Valores iniciales de cada tipo de regla, tomando como referencia una fecha
+  function reglaNueva(tipo, fecha) {
+    const dia = Number(fecha.slice(8));
+    switch (tipo) {
+      case "semanal": return { tipo, cada: 1, dias: [diaSemana(fecha)] };
+      case "mensualDias": return { tipo, cada: 1, dias: [dia] };
+      case "mensualOrdinal": return { tipo, cada: 1, orden: Math.min(4, Math.ceil(dia / 7)), diaSemana: diaSemana(fecha) };
+      case "mensualHabil": return { tipo, cada: 1, cual: "primero" };
+      case "mensualHabilHasta": return { tipo, cada: 1, dia: 10 };
+      case "anual": return { tipo, mes: Number(fecha.slice(5, 7)), dia };
+    }
+  }
+
+  // Los campos de una regla: "Cada [1] mes(es), el [primer] [lunes]", chips de días, etc.
+  function camposRegla(r, alCambiar) {
+    const fila = document.createElement("div");
+    fila.className = "modal-fila";
+    const texto = t => document.createTextNode(t);
+    const numero = (campo, min, max) => {
+      const i = document.createElement("input");
+      i.type = "number";
+      i.min = min;
+      i.max = max;
+      i.className = "numero";
+      i.value = r[campo];
+      i.oninput = () => { r[campo] = Math.min(max, Math.max(min, Number(i.value) || min)); alCambiar(); };
+      return i;
+    };
+    const lista = (opciones, campo, aNumero) => {
+      const s = document.createElement("select");
+      s.innerHTML = opciones.map(([v, t]) => '<option value="' + v + '">' + t + "</option>").join("");
+      s.value = r[campo];
+      s.onchange = () => { r[campo] = aNumero ? Number(s.value) : s.value; alCambiar(); };
+      return s;
+    };
+
+    if (r.tipo === "anual") {
+      fila.append(texto("El"), numero("dia", 1, 31), texto("de"), lista(MESES.map((m, i) => [i + 1, m]), "mes", true));
+      return fila;
+    }
+    fila.append(texto("Cada"), numero("cada", 1, 12), texto(r.tipo === "semanal" ? "semana(s)" : "mes(es)"));
+    if (r.tipo === "semanal") {
+      const chips = document.createElement("div");
+      chips.className = "chips-dias";
+      "LMXJVSD".split("").forEach((letra, i) => {
+        const b = agregarBoton(chips, letra, () => {
+          r.dias = r.dias.includes(i + 1) ? r.dias.filter(d => d !== i + 1) : r.dias.concat(i + 1).sort();
+          b.classList.toggle("activo", r.dias.includes(i + 1));
+          alCambiar();
+        });
+        b.title = DIAS_LARGOS[i];
+        b.classList.toggle("activo", r.dias.includes(i + 1));
+      });
+      fila.appendChild(chips);
+    } else if (r.tipo === "mensualDias") {
+      const dias = document.createElement("input");
+      dias.type = "text";
+      dias.placeholder = "1, 15";
+      dias.value = r.dias.join(", ");
+      dias.oninput = () => {
+        r.dias = [...new Set(dias.value.split(/[^0-9]+/).map(Number).filter(n => n >= 1 && n <= 31))];
+        alCambiar();
+      };
+      fila.append(texto("los días"), dias);
+    } else if (r.tipo === "mensualOrdinal") {
+      fila.append(texto("el"), lista(ORDENES, "orden", true), lista(DIAS_LARGOS.map((d, i) => [i + 1, d]), "diaSemana", true));
+    } else if (r.tipo === "mensualHabil") {
+      fila.append(texto("el"), lista([["primero", "primer"], ["ultimo", "último"]], "cual"), texto("día hábil"));
+    } else if (r.tipo === "mensualHabilHasta") {
+      fila.append(texto("el último hábil hasta el día"), numero("dia", 1, 31));
+    }
+    return fila;
+  }
+
+  // Panel para crear o editar una tarea: fecha, horario, repetir, color y descripción.
+  // op: { tarea, proyecto } para editar, o { nueva: true, proyecto, texto, fecha, horaInicio, horaFin, alGuardar } para crear.
+  function abrirEditor(op) {
+    const t = op.tarea || { texto: op.texto || "", fecha: op.fecha, horaInicio: op.horaInicio, horaFin: op.horaFin };
+    const rep = t.repetir || {};
+    // Borrador de las reglas: "Cancelar" no cambia nada
+    const reglas = t.repetir ? JSON.parse(JSON.stringify(rep.reglas)) : [];
+    let color = t.color || "";
+
+    const caja = abrirModal();
+    caja.innerHTML =
+      '<div class="modal-cabecera"><strong>' + (op.tarea ? "Editar tarea" : "Nueva tarea") + '</strong><button data-cerrar title="Cerrar">✕</button></div>' +
+      '<div class="modal-contenido">' +
+      '  <label>Tarea <input type="text" id="edTexto"></label>' +
+      '  <label>Proyecto <select id="edProyecto"></select></label>' +
+      '  <label id="edFechaCaja">Fecha <input type="date" id="edFecha"></label>' +
+      '  <div class="modal-fila"><label class="en-linea"><input type="checkbox" id="edTodoDia"> Todo el día</label>' +
+      '    <span id="edHoras"><input type="time" id="edIni"> a <input type="time" id="edFin"></span></div>' +
+      '  <label>Repetir <select id="edRepetir"></select></label>' +
+      '  <div id="edReglas" class="modal-contenido" style="padding: 0"></div>' +
+      '  <div id="edOpciones" class="modal-contenido" style="padding: 0">' +
+      '    <div class="modal-fila"><label>Desde <input type="date" id="edDesde"></label>' +
+      '      <label>Hasta <select id="edHastaTipo"><option value="">Nunca</option><option value="fecha">Una fecha</option><option value="veces">Una cantidad de veces</option></select></label></div>' +
+      '    <div class="modal-fila"><input type="date" id="edHasta"><input type="number" id="edVeces" min="1" class="numero"></div>' +
+      '    <div class="modal-fila"><label>Duración en días <input type="number" id="edDuracion" min="1" max="31" class="numero"></label>' +
+      '      <label>Si cae en día no hábil <select id="edNoHabil"><option value="siguiente">Hábil siguiente</option>' +
+      '        <option value="anterior">Hábil anterior</option><option value="mantener">Dejarla igual</option></select></label></div>' +
+      '  </div>' +
+      '  <div class="resumen" id="edResumen"></div>' +
+      '  <div><span style="font-size: 12px; color: #555">Color</span><div class="colores" id="edColores"></div></div>' +
+      '  <label>Descripción <textarea id="edDesc" rows="2"></textarea></label>' +
+      '  <div class="historial" id="edHistorial"></div>' +
+      '</div><div class="modal-acciones"></div>';
+    const $ = id => caja.querySelector("#" + id);
+
+    $("edTexto").value = t.texto || "";
+    $("edProyecto").innerHTML = Object.keys(datos.proyectos).map(p => '<option value="' + esc(p) + '">' + esc(p) + "</option>").join("");
+    $("edProyecto").value = op.proyecto && datos.proyectos[op.proyecto] ? op.proyecto : datos.activo;
+    $("edFecha").value = t.fecha || "";
+    $("edTodoDia").checked = !t.horaInicio;
+    $("edIni").value = t.horaInicio || "09:00";
+    $("edFin").value = t.horaFin || "10:00";
+    $("edRepetir").innerHTML = '<option value="">No se repite</option>' + TIPOS_REGLA.map(([v, n]) => '<option value="' + v + '">' + n + "</option>").join("");
+    $("edDesde").value = rep.desde || t.fecha || op.fecha || hoyISO();
+    $("edHastaTipo").value = rep.hasta ? "fecha" : rep.veces ? "veces" : "";
+    $("edHasta").value = rep.hasta || "";
+    $("edVeces").value = rep.veces || 10;
+    $("edDuracion").value = rep.duracionDias || 1;
+    $("edNoHabil").value = rep.noHabil || "siguiente";
+    $("edDesc").value = t.descripcion || "";
+
+    // Historial: ocurrencias ya hechas o salteadas
+    const ocurrencias = t.ocurrencias || {};
+    const hechas = Object.keys(ocurrencias).filter(k => ocurrencias[k].estado === "finalizada").sort();
+    const salteadas = Object.keys(ocurrencias).filter(k => ocurrencias[k].salteada).sort();
+    const corta = k => Number(k.slice(8)) + "/" + Number(k.slice(5, 7));
+    $("edHistorial").textContent =
+      (hechas.length ? "Hechas: " + hechas.map(corta).join(", ") + ". " : "") +
+      (salteadas.length ? "Salteadas: " + salteadas.map(corta).join(", ") + "." : "");
+
+    // Colores
+    const dibujarColores = () => {
+      const cont = $("edColores");
+      cont.innerHTML = "";
+      [""].concat(Object.keys(COLORES)).forEach(nombre => {
+        const b = agregarBoton(cont, "", () => { color = nombre; dibujarColores(); }, nombre === color ? "activo" : "");
+        b.style.background = nombre ? COLORES[nombre] : "white";
+        b.title = nombre || "Sin color (el del estado)";
+      });
+    };
+    dibujarColores();
+
+    const fechaBase = () => $("edFecha").value || $("edDesde").value || hoyISO();
+
+    const leerRepetir = () => {
+      if (!reglas.length) return null;
+      const hastaTipo = $("edHastaTipo").value;
+      return {
+        reglas: JSON.parse(JSON.stringify(reglas)),
+        desde: $("edDesde").value,
+        hasta: hastaTipo === "fecha" ? $("edHasta").value || null : null,
+        veces: hastaTipo === "veces" ? Number($("edVeces").value) || null : null,
+        duracionDias: Math.max(1, Number($("edDuracion").value) || 1),
+        noHabil: $("edNoHabil").value
+      };
+    };
+
+    // Muestra u oculta campos y actualiza el resumen en lenguaje natural
+    const actualizar = () => {
+      const repite = reglas.length > 0;
+      $("edFechaCaja").hidden = repite;
+      $("edOpciones").hidden = !repite;
+      $("edHoras").hidden = $("edTodoDia").checked;
+      $("edHasta").hidden = $("edHastaTipo").value !== "fecha";
+      $("edVeces").hidden = $("edHastaTipo").value !== "veces";
+      $("edResumen").hidden = !repite;
+      $("edResumen").textContent = describirRepetir(leerRepetir(), $("edTodoDia").checked ? {} : { horaInicio: $("edIni").value, horaFin: $("edFin").value });
+    };
+
+    // Reglas: la primera se elige con "Repetir"; con "+ Otra regla" se suman más
+    const dibujarReglas = () => {
+      const cont = $("edReglas");
+      cont.innerHTML = "";
+      $("edRepetir").value = reglas.length ? reglas[0].tipo : "";
+      reglas.forEach((r, i) => {
+        const bloque = document.createElement("div");
+        bloque.className = "regla";
+        if (i > 0) {
+          const arriba = document.createElement("div");
+          arriba.className = "regla-arriba";
+          const tipo = document.createElement("select");
+          tipo.innerHTML = TIPOS_REGLA.map(([v, n]) => '<option value="' + v + '">' + n + "</option>").join("");
+          tipo.value = r.tipo;
+          tipo.onchange = () => { reglas[i] = reglaNueva(tipo.value, fechaBase()); dibujarReglas(); };
+          arriba.appendChild(tipo);
+          agregarBoton(arriba, "✕", () => { reglas.splice(i, 1); dibujarReglas(); }).title = "Quitar esta regla";
+          bloque.appendChild(arriba);
+        }
+        bloque.appendChild(camposRegla(r, actualizar));
+        cont.appendChild(bloque);
+      });
+      if (reglas.length) agregarBoton(cont, "+ Otra regla (ej. primer lunes y el 15)", () => {
+        reglas.push(reglaNueva("mensualDias", fechaBase()));
+        dibujarReglas();
+      }, "otra-regla");
+      actualizar();
+    };
+
+    $("edRepetir").onchange = () => {
+      const tipo = $("edRepetir").value;
+      if (!tipo) reglas.length = 0;
+      else reglas[0] = reglaNueva(tipo, fechaBase());
+      dibujarReglas();
+    };
+    ["edTodoDia", "edIni", "edFin", "edDesde", "edHastaTipo", "edHasta", "edVeces", "edDuracion", "edNoHabil"].forEach(id => {
+      $(id).addEventListener("input", actualizar);
+      $(id).addEventListener("change", actualizar);
+    });
+    dibujarReglas();
+
+    const acciones = caja.querySelector(".modal-acciones");
+    agregarBoton(acciones, "Guardar", () => {
+      const texto = $("edTexto").value.trim();
+      if (!texto) return $("edTexto").focus();
+      const repetir = leerRepetir();
+      if (repetir) {
+        if (repetir.reglas.some(r => (r.tipo === "semanal" || r.tipo === "mensualDias") && !r.dias.length)) return alert("Elegí al menos un día en cada regla.");
+        if (!repetir.desde) return alert("Falta la fecha de inicio (Desde).");
+      }
+
+      const tarea = op.tarea || { id: nuevoId(), estado: "pendiente" };
+      const eraDelTablero = op.tarea && !op.tarea.repetir;
+      tarea.texto = texto;
+      const ponerOQuitar = (campo, valor) => { if (valor) tarea[campo] = valor; else delete tarea[campo]; };
+      ponerOQuitar("descripcion", $("edDesc").value.trim());
+      ponerOQuitar("color", color);
+      if ($("edTodoDia").checked || !$("edIni").value) {
+        delete tarea.horaInicio;
+        delete tarea.horaFin;
+      } else {
+        tarea.horaInicio = $("edIni").value;
+        tarea.horaFin = $("edFin").value > $("edIni").value ? $("edFin").value : hhmm(Math.min(minutosDe($("edIni").value) + 60, 23 * 60 + 59));
+      }
+      if (repetir) {
+        tarea.repetir = repetir;
+        delete tarea.fecha;
+      } else {
+        delete tarea.repetir;
+        delete tarea.ocurrencias;
+        ponerOQuitar("fecha", $("edFecha").value);
+      }
+
+      // Proyecto: las nuevas se agregan; si cambió, la tarea pasa de una lista a la otra
+      const destino = $("edProyecto").value;
+      if (!op.tarea) {
+        datos.proyectos[destino].push(tarea);
+      } else if (destino !== op.proyecto) {
+        const origen = datos.proyectos[op.proyecto];
+        origen.splice(origen.indexOf(tarea), 1);
+        datos.proyectos[destino].push(tarea);
+      }
+
+      guardar();
+      cerrarModal();
+      if (op.alGuardar) op.alGuardar();
+      dibujar();
+      if (repetir && eraDelTablero) avisar("Movida al calendario");
+      else if (repetir && !op.tarea && cal.vista === "tablero") avisar("Creada en el calendario");
+    }, "principal");
+    agregarBoton(acciones, "Cancelar", cerrarModal);
+    if (op.tarea) {
+      agregarBoton(acciones, "Borrar", () => {
+        if (!confirm("¿Borrar la tarea \"" + t.texto + "\"" + (t.repetir ? " con todas sus repeticiones" : "") + "?")) return;
+        const lista = datos.proyectos[op.proyecto];
+        lista.splice(lista.indexOf(t), 1);
+        guardar();
+        cerrarModal();
+        dibujar();
+      }, "peligro");
+    }
+    if (!op.tarea) $("edTexto").focus();
+  }
+
+  // Editar solo una ocurrencia de una repetitiva: se guarda como excepción de esa fecha, sin tocar la regla
+  function abrirEditorOcurrencia(it) {
+    const t = it.tarea;
+    const caja = abrirModal();
+    caja.innerHTML =
+      '<div class="modal-cabecera"><strong>Editar solo esta ocurrencia</strong><button data-cerrar title="Cerrar">✕</button></div>' +
+      '<div class="modal-contenido">' +
+      '  <label>Tarea <input type="text" id="ocTexto"></label>' +
+      '  <label>Fecha <input type="date" id="ocFecha"></label>' +
+      '  <div class="modal-fila"><label class="en-linea"><input type="checkbox" id="ocTodoDia"> Todo el día</label>' +
+      '    <span id="ocHoras"><input type="time" id="ocIni"> a <input type="time" id="ocFin"></span></div>' +
+      '  <label>Descripción <textarea id="ocDesc" rows="2"></textarea></label>' +
+      '</div><div class="modal-acciones"></div>';
+    const $ = id => caja.querySelector("#" + id);
+    $("ocTexto").value = it.texto;
+    $("ocFecha").value = it.inicio;
+    $("ocTodoDia").checked = !it.horaInicio;
+    $("ocIni").value = it.horaInicio || "09:00";
+    $("ocFin").value = it.horaFin || "10:00";
+    $("ocDesc").value = it.descripcion || "";
+    const actualizar = () => $("ocHoras").hidden = $("ocTodoDia").checked;
+    $("ocTodoDia").onchange = actualizar;
+    actualizar();
+
+    const acciones = caja.querySelector(".modal-acciones");
+    agregarBoton(acciones, "Guardar", () => {
+      const texto = $("ocTexto").value.trim() || t.texto;
+      const desc = $("ocDesc").value.trim();
+      const cambios = {
+        texto: texto !== t.texto ? texto : undefined,
+        descripcion: desc !== (t.descripcion || "") ? desc : undefined
+      };
+      if ($("ocFecha").value && $("ocFecha").value !== it.inicio) cambios.fecha = $("ocFecha").value;
+      if ($("ocTodoDia").checked) {
+        // null = todo el día solo en esta ocurrencia
+        cambios.horaInicio = t.horaInicio ? null : undefined;
+        cambios.horaFin = t.horaInicio ? null : undefined;
+      } else {
+        const ini = $("ocIni").value;
+        const fin = $("ocFin").value > ini ? $("ocFin").value : hhmm(Math.min(minutosDe(ini) + 60, 23 * 60 + 59));
+        cambios.horaInicio = ini !== t.horaInicio ? ini : undefined;
+        cambios.horaFin = fin !== t.horaFin ? fin : undefined;
+      }
+      ponerExcepcion(t, it.clave, cambios);
+      guardar();
+      cerrarModal();
+      dibujar();
+    }, "principal");
+    agregarBoton(acciones, "Cancelar", cerrarModal);
   }
 
   // ---------- ACCIONES ----------
@@ -386,10 +1680,16 @@
     const input = document.getElementById("nuevaTarea");
     const texto = input.value.trim();
     if (!texto) return;
-    datos.proyectos[datos.activo].push({ texto: texto, estado: "pendiente" });
+    datos.proyectos[datos.activo].push({ id: nuevoId(), texto: texto, estado: "pendiente" });
     input.value = "";
     guardar();
     dibujar();
+  };
+
+  // 📅 al lado de "Agregar": crea la tarea con fecha, horario o repetición
+  document.getElementById("agregarConFecha").onclick = () => {
+    const input = document.getElementById("nuevaTarea");
+    abrirEditor({ nueva: true, proyecto: datos.activo, texto: input.value.trim(), alGuardar: () => input.value = "" });
   };
 
   function nuevoProyecto() {
@@ -412,6 +1712,7 @@
     }
     datos.proyectos = proyectos;
     datos.activo = nuevo;
+    if (cal.proyecto === viejo) { cal.proyecto = nuevo; guardarCal(); }
     guardar();
     dibujar();
   }
@@ -425,10 +1726,80 @@
     dibujar();
   }
 
+  // Barra del calendario
+  document.querySelectorAll("#vistas button").forEach(b => b.onclick = () => { cal.vista = b.dataset.vista; guardarCal(); dibujar(); });
+  document.querySelectorAll("#calModos button").forEach(b => b.onclick = () => { cal.modo = b.dataset.modo; guardarCal(); dibujar(); });
+  document.getElementById("calAnterior").onclick = () => navegar(-1);
+  document.getElementById("calSiguiente").onclick = () => navegar(1);
+  document.getElementById("calHoy").onclick = () => { cal.foco = hoyISO(); guardarCal(); dibujar(); };
+  document.getElementById("calNueva").onclick = () => abrirEditor({ nueva: true, proyecto: proyectoParaNuevas(), fecha: cal.foco });
+  document.getElementById("calProyecto").onchange = e => { cal.proyecto = e.target.value; guardarCal(); dibujar(); };
+  document.getElementById("calFinalizadas").onchange = e => { cal.finalizadas = e.target.checked; guardarCal(); dibujar(); };
+
+  // Las ventanas se cierran con la ✕, con Escape o haciendo clic afuera
+  document.getElementById("modal").onclick = e => {
+    if (e.target.id === "modal" || e.target.closest("[data-cerrar]")) cerrarModal();
+  };
+  document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarModal(); });
+
+  // Al pasar de computadora a celular (o girar la pantalla) cambia cuántos días entran en Semana
+  let eraCelular = esCelular();
+  window.addEventListener("resize", () => {
+    if (esCelular() !== eraCelular) { eraCelular = esCelular(); dibujar(); }
+  });
+  // Cada 5 minutos se actualizan la línea de la hora y las vencidas (si no hay una ventana abierta)
+  setInterval(() => { if (document.getElementById("modal").hidden) dibujar(); }, 5 * 60 * 1000);
+
+  // ---------- CARGA DE LAS TAREAS REPETITIVAS DE UNBOX DEVS ----------
+  // Se cargan una sola vez abriendo la página con ?cargar=repetitivas-unbox al final del link.
+  // Si ya hay una tarea repetitiva con el mismo nombre, no se duplica.
+  const REPETITIVAS_UNBOX = [
+    { texto: "Pago de servicios",
+      repetir: { reglas: [{ tipo: "mensualOrdinal", cada: 1, orden: 1, diaSemana: 1 }, { tipo: "mensualDias", cada: 1, dias: [15] }],
+        desde: "2026-12-04", noHabil: "siguiente" } },
+    { texto: "Pago de certificados de obra",
+      repetir: { reglas: [{ tipo: "mensualDias", cada: 1, dias: [1] }], desde: "2026-12-01", duracionDias: 10, noHabil: "siguiente" } },
+    { texto: "Pago de retenciones",
+      repetir: { reglas: [{ tipo: "mensualHabilHasta", cada: 1, dia: 10 }], desde: "2026-12-04" } },
+    { texto: "Pago de seguros", horaInicio: "09:00", horaFin: "13:00",
+      repetir: { reglas: [{ tipo: "mensualDias", cada: 2, dias: [15] }], desde: "2027-01-01", noHabil: "siguiente" } },
+    { texto: "Pago de facturas varias", horaInicio: "09:00", horaFin: "13:00", descripcion: "HITCOWORK, DRIDCO, SEGURIDAD E HIGIENE",
+      repetir: { reglas: [{ tipo: "mensualHabil", cada: 1, cual: "primero" }], desde: "2026-12-04" } },
+    { texto: "Revisión de volquetes",
+      repetir: { reglas: [{ tipo: "mensualHabil", cada: 1, cual: "ultimo" }], desde: "2026-12-04" } },
+    { texto: "Importación de facturas de cajas chicas", horaInicio: "09:00", horaFin: "13:00",
+      repetir: { reglas: [{ tipo: "semanal", cada: 1, dias: [5] }], desde: "2026-12-04", noHabil: "anterior" } },
+    { texto: "Importación de Mercadolibre", horaInicio: "09:00", horaFin: "13:00",
+      repetir: { reglas: [{ tipo: "mensualHabilHasta", cada: 1, dia: 5 }], desde: "2026-12-04" } },
+    { texto: "Pagos en efectivo", horaInicio: "14:00", horaFin: "17:00",
+      repetir: { reglas: [{ tipo: "semanal", cada: 1, dias: [5] }], desde: "2026-12-04", noHabil: "anterior" } }
+  ];
+
+  function cargarRepetitivasUnbox() {
+    if (new URLSearchParams(location.search).get("cargar") !== "repetitivas-unbox") return;
+    const lista = datos.proyectos["UNBOX DEVS"] = datos.proyectos["UNBOX DEVS"] || [];
+    const colores = Object.keys(COLORES);
+    let nuevas = 0;
+    REPETITIVAS_UNBOX.forEach((t, i) => {
+      if (lista.some(x => x.repetir && x.texto === t.texto)) return;
+      const tarea = Object.assign({ id: nuevoId(), estado: "pendiente", color: colores[i % colores.length] }, JSON.parse(JSON.stringify(t)));
+      tarea.repetir = Object.assign({ hasta: null, veces: null, duracionDias: 1, noHabil: "siguiente" }, tarea.repetir);
+      lista.push(tarea);
+      nuevas++;
+    });
+    guardar();
+    // Se saca el ?cargar=... del link para que al recargar no vuelva a intentarlo
+    history.replaceState(null, "", location.pathname);
+    cal.vista = "calendario";
+    guardarCal();
+    setTimeout(() => avisar(nuevas ? "Se cargaron " + nuevas + " tareas repetitivas en UNBOX DEVS" : "Las tareas repetitivas ya estaban cargadas"), 300);
+  }
+
   // Fecha de hoy arriba, estilo "martes 27 de octubre"
   document.getElementById("fecha").textContent =
     new Date().toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" });
 
+  cargarRepetitivasUnbox();
   guardar();
   dibujar();
 </script>
