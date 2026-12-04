@@ -456,7 +456,7 @@
   // ---------- DATOS ----------
   // Todo se guarda en el navegador (localStorage), así que no se pierde al cerrar.
   // Forma de los datos:
-  // { activo: "UNBOX DEVS", proyectos: { "UNBOX DEVS": [ {id: "t_...", texto: "...", estado: "pendiente"}, ... ] } }
+  // { activo: "Tareas", proyectos: { "Tareas": [ {id: "t_...", texto: "...", estado: "pendiente"}, ... ] } }
   // Cada tarea puede tener además (todo opcional):
   //   fecha: "2026-12-11", horaInicio: "14:00", horaFin: "17:00", color: "lila", descripcion: "..."
   //   repetir: { reglas: [...], desde, hasta, veces, duracionDias, noHabil }  -> tarea repetitiva
@@ -471,8 +471,8 @@
   ];
 
   let datos = JSON.parse(localStorage.getItem("misTareas")) || {
-    activo: "UNBOX DEVS",
-    proyectos: { "UNBOX DEVS": [] }
+    activo: "Tareas",
+    proyectos: { "Tareas": [] }
   };
 
   // Limpieza de una sola vez: saca TakemyCard y Tesis que venían en la primera versión.
@@ -480,7 +480,7 @@
   if (!datos.limpiado) {
     delete datos.proyectos["TakemyCard"];
     delete datos.proyectos["Tesis"];
-    if (!datos.proyectos[datos.activo]) datos.activo = Object.keys(datos.proyectos)[0] || "UNBOX DEVS";
+    if (!datos.proyectos[datos.activo]) datos.activo = Object.keys(datos.proyectos)[0] || "Tareas";
     if (!datos.proyectos[datos.activo]) datos.proyectos[datos.activo] = [];
     datos.limpiado = true;
   }
